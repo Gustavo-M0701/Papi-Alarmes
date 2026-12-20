@@ -1,5 +1,5 @@
 # Papi-Alarmes
-# Meus Remédios V4.1-Beta
+# Meus Remédios V4.2-Beta
 
 É um app Android que lembra de tomar remédios com alarme, voz, registro de "tomei / não tomei" e histórico. Funciona **sem internet e sem conta**, e tudo fica guardado só no celular.
 
@@ -55,8 +55,8 @@
 - **Lista de alarmes:** a ordem da tela inicial.
 - **Voz do alarme:** ativar ou desativar, feminina ou masculina, **ouvir exemplo** e escolher entre as vozes instaladas.
 - **Alarme:** a lista de verificação e o **teste de 10 segundos**, que simula 2 remédios.
+- **Atualização** é possível checar se há atualização nova e se deseja verificar assim que abre o app.
 
 ## Dados e instalação
 - **Salvamento:** guarda remédios, histórico e ajustes no próprio aparelho. Desinstalar apaga tudo, porque ainda não há conta nem nuvem.
 - **Ícone:** despertador com comprimido, na lista de apps e em versão simplificada nas notificações.
-- **Atualização por cima:** o app é assinado com chave fixa, então as versões novas instalam por cima mantendo os dados.
