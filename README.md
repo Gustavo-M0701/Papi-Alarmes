@@ -1,62 +1,45 @@
 # Papi-Alarmes
-# Meus Remédios V4.2-Beta
+# Meus Remédios 5.0.1
 
-É um app Android que lembra de tomar remédios com alarme, voz, registro de "tomei / não tomei" e histórico. Funciona **sem internet e sem conta**, e tudo fica guardado só no celular.
+> App Android que lembra de tomar remédios com alarme e voz, registra "tomei / não tomei" e guarda o histórico. Feito para pessoas idosas e seus familiares.
 
-## Navegação
-- **Cabeçalho:** só o nome da página (Alarmes, Histórico, Ajustes), sem cor de fundo, com **⋮** no canto que abre "Ajustes". Em Ajustes e Design aparece a seta de voltar.
-- **Menu embaixo:** Alarmes e Histórico, **fixo** ou **flutuante** (você escolhe).
-- **Arrastar para os lados** alterna entre Alarmes e Histórico.
+## Sobre o projeto
+Quem toma remédios de uso contínuo costuma esquecer um horário, não ouvir o alarme ou ficar em dúvida se já tomou. O **Meus Remédios** resolve isso com um alarme que toca mesmo com a tela bloqueada, fala em voz alta o nome do remédio, pede a confirmação e guarda tudo num histórico. A conta fica salva na nuvem: se o aplicativo for desinstalado, basta entrar de novo para recuperar os alarmes.
 
-## Tela Alarmes
-- **"Próximo alarme em 3h e 52m"**, centralizado no topo, com o nome do remédio.
-- **Lista de verificação:** mostra o que falta liberar no celular para o alarme tocar (notificações, alarmes exatos, tela cheia, pop-up sobre outros apps, bateria, permissões do fabricante). Some da tela inicial quando tudo está ✅.
-- **🔗 Remédios no mesmo horário:** cartão com **Registrar todos**. Some quando você registra ou o horário passa.
-- **Cartão de cada remédio:**
-  - horário grande, com lápis e lixeira do lado oposto;
-  - nome, etiquetas de prioridade e dose, dias da semana;
-  - status de hoje;
-  - botão **✔ Registrar tomado** em largura total.
-- **Ordem da lista:** Prioridade (padrão), Horário ou **Próximo** (o mais perto fica no topo, destacado, com a próxima dose).
+Este repositório publica **somente os instaladores (APK)**, na aba **Releases**. O código-fonte fica em um repositório privado.
 
-## Criar e editar remédio
-- **Nome** com a primeira letra sempre maiúscula.
-- **Vários remédios no mesmo horário** de uma vez, cada um com nome, prioridade (baixa, média, alta) e dose.
-- **Dose:** de 1 a 20 comprimidos. Acima de 3 aparece um aviso e uma confirmação ao salvar.
-- **Horário:** duas rodas verticais (horas e minutos). Avisa se já há outro remédio no mesmo horário.
-- **Repetir:** popup com Todos os dias, Segunda a sexta, Fins de semana ou Personalizado (só este abre os dias).
-- **Som:** popup com sons do celular (com prévia), música do aparelho, **sem som** ou som padrão.
-- O teclado só abre ao tocar num campo e some ao tocar fora ou arrastar a tela.
+## Funcionalidades
+- Alarmes com dias da semana, prioridade (baixa, média, alta) e quantidade de comprimidos (com alerta acima de 3).
+- Vários remédios no mesmo horário, com um único alarme e confirmação de cada um.
+- Aviso 15 minutos antes; alarme em tela cheia, com som, vibração e **voz** (feminina ou masculina) que fala o horário e os remédios.
+- Botão deslizante para registrar "tomei" (direita) ou "não tomei" (esquerda, com observação); botão para silenciar.
+- Se ninguém responder, o alarme é adiado 10 minutos; se continuar sem resposta, fica registrado como "não atendido".
+- Histórico por dia, com gráfico, linha do tempo e filtros por dia e por remédio.
+- **Conta com login** (nome, idade, código identificador e senha) e **sincronização na nuvem** dos alarmes e do histórico.
+- **Atualização automática**: o app verifica novas versões ao abrir (e em Ajustes → Atualização).
+- Temas claro e escuro, 3 paletas de cores, menu fixo ou flutuante e cantos ajustáveis.
 
-## Quando o alarme toca
-- **15 minutos antes:** notificação de aviso, uma só para o horário.
-- **No horário:**
-  - toca o som escolhido, no **volume de alarme** (só sobe se estiver no zero), e vibra;
-  - **a voz fala**: *"Agora é a hora de tomar remédio das 8 horas e 30 minutos. Precisa ser tomado o remédio: …"*;
-  - o toque abaixa enquanto a voz fala e ela repete a cada ~12 s;
-  - funciona com a tela bloqueada ou com outro app aberto (o pop-up exige a permissão de sobrepor apps).
-- **Tela do alarme:**
-  - fundo na cor da paleta e horário pulsando;
-  - um cartão por remédio, em ordem de prioridade, com **✔ Tomei** e **✖ Não tomei**;
-  - **botão deslizante:** direita = tomei, esquerda = não tomei (abre o campo de observação), toque = silenciar;
-  - **ícone de alto-falante** no canto para silenciar;
-  - campo de observação grande, e confirmação de quantidade quando há mais de 3 comprimidos.
-- **Notificação** com os botões Tomei (todos), Não tomei e Silenciar.
-- **Sem resposta:** toca por 2 minutos, adia sozinho para 10 minutos depois do horário (sem registrar) e toca de novo. Se ninguém responder, grava **"NÃO ATENDIDO"**.
-- **Registrar antes** (botão no cartão) faz o alarme de hoje não tocar.
+## Tecnologias utilizadas
+- Kotlin e Android SDK (interface construída em código)
+- AlarmManager, serviço em primeiro plano, TextToSpeech e PackageInstaller
+- Firebase Authentication e Cloud Firestore
+- GitHub Actions (compilação) e GitHub Releases (distribuição)
 
-## Histórico
-- **Semana:** dias completos viram ✔ verde (os seguidos se juntam), parcial tem anel amarelo, nada tomado fica cinza, hoje tem anel forte.
-- Filtros por **dia** (calendário) e por **remédio**.
-- Cada dia é um cartão que abre e mostra um **gráfico** (tomou / não tomou / não atendido), a porcentagem e a linha do tempo com horários e motivos.
+## Pré-requisitos
+- Celular Android 8.1 ou mais novo
+- Internet para criar a conta e para sincronizar (os alarmes funcionam sem internet)
+- Um **código identificador** fornecido pelo administrador, para criar a conta
 
-## Ajustes
-- **Design do aplicativo:** tema claro/escuro, **3 paletas** (Verde Saúde & Calma, Azul Clínico & Conforto, Esmeralda & Âmbar Acolhedor), posição do menu, deslizar entre páginas, faixa do próximo alarme e arredondamento dos cantos.
-- **Lista de alarmes:** a ordem da tela inicial.
-- **Voz do alarme:** ativar ou desativar, feminina ou masculina, **ouvir exemplo** e escolher entre as vozes instaladas.
-- **Alarme:** a lista de verificação e o **teste de 10 segundos**, que simula 2 remédios.
-- **Atualização** é possível checar se há atualização nova e se deseja verificar assim que abre o app.
+## Instalação
+1. No celular, abra a aba **Releases** deste repositório e toque na versão mais recente.
+2. Baixe o arquivo `.apk` e abra-o.
+3. Se o Android pedir, permita "Instalar apps desconhecidos" para o navegador.
+4. Toque em **Instalar**. Para atualizar, instale a nova versão por cima: seus dados são mantidos.
 
-## Dados e instalação
-- **Salvamento:** guarda remédios, histórico e ajustes no próprio aparelho. Desinstalar apaga tudo, porque ainda não há conta nem nuvem.
-- **Ícone:** despertador com comprimido, na lista de apps e em versão simplificada nas notificações.
+## Como usar
+1. **Criar conta** na primeira abertura (ou **Entrar**, se já tiver conta).
+2. Toque em **＋ Novo remédio**: informe o nome, a prioridade, a dose, o horário, os dias e o som.
+3. Em **Ajustes → Alarme**, ative tudo o que estiver com ⬜ para o alarme tocar com a tela bloqueada, e use o teste de 10 segundos.
+4. Quando o alarme tocar, deslize para a direita (tomei) ou para a esquerda (não tomei).
+5. Veja o histórico na aba **Histórico**.
+6. Em **Ajustes → Atualização**, toque em **Verificar atualização** para buscar uma versão nova.
